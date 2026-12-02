@@ -4,212 +4,775 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b0b">
-<meta name="description" content="SMX SMP - Yeni nesil Minecraft deneyimi.">
-<title>SMX SMP | Premium Minecraft Network</title>
+<meta name="theme-color" content="#050907">
+<meta name="description" content="SMX SMP — Yeni nesil Minecraft Survival deneyimi. Java ve Bedrock oyuncuları için özel bir dünya.">
+<title>SMX SMP | Beyond Survival</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
 :root {
-  --bg:#080b0b;
-  --panel:#101715;
-  --green:#18d69a;
-  --gold:#d9b45b;
-  --muted:#899992;
+  --bg:#050907;
+  --panel:#0b120e;
+  --green:#39e58c;
+  --green2:#12a968;
+  --gold:#d7b66b;
+  --white:#f3f7f4;
+  --muted:#84918a;
   --line:rgba(255,255,255,.09);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  background:var(--bg);color:#fff;
-  font-family:Inter,sans-serif;overflow-x:hidden;
+
+* {margin:0;padding:0;box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
 }
-body:before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
   background:
-  radial-gradient(ellipse at 15% 10%,rgba(24,214,154,.12),transparent 38%),
-  radial-gradient(ellipse at 90% 40%,rgba(217,180,91,.08),transparent 35%);
+    radial-gradient(ellipse at 50% 0%,rgba(27,145,85,.18),transparent 48%),
+    radial-gradient(ellipse at 100% 55%,rgba(20,100,65,.09),transparent 35%);
 }
-a{color:inherit;text-decoration:none}
-nav{
-  height:82px;padding:0 7%;display:flex;align-items:center;
-  justify-content:space-between;border-bottom:1px solid var(--line);
-  background:rgba(8,11,11,.85);backdrop-filter:blur(20px);
-  position:sticky;top:0;z-index:10;
+a {text-decoration:none;color:inherit}
+button {font:inherit}
+.container {width:min(1160px,90%);margin:auto}
+
+/* NAVBAR */
+header {
+  position:fixed;
+  z-index:100;
+  top:0;
+  left:0;
+  width:100%;
+  background:rgba(5,9,7,.78);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--line);
 }
-.logo{font-size:23px;font-weight:900;letter-spacing:3px}
-.logo span{color:var(--gold)}
-.links{display:flex;gap:28px;color:#b5c1bb;font-size:13px}
-.links a:hover{color:var(--green)}
-.navbtn,.primary{
-  background:linear-gradient(120deg,#d9b45b,#f1d58c);
-  color:#10120e;padding:13px 20px;border-radius:8px;
-  font-weight:800;font-size:12px;border:0;cursor:pointer;
+.nav {
+  height:78px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
 }
-.hero{
-  min-height:680px;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;text-align:center;
-  padding:90px 20px 75px;position:relative;
+.logo {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:25px;
+  font-weight:800;
+  letter-spacing:3px;
 }
-.eyebrow{
-  color:var(--gold);letter-spacing:5px;font-size:10px;
-  font-weight:800;margin-bottom:25px;
-}
-.hero h1{
-  font-family:"Playfair Display",serif;
-  font-size:clamp(65px,12vw,130px);
-  line-height:1;letter-spacing:-5px;
-  background:linear-gradient(110deg,#fff 15%,#d9b45b 55%,#18d69a 95%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.hero p{color:#a2b0a9;margin:25px 0 35px;line-height:1.9;max-width:540px}
-.actions{display:flex;gap:13px;flex-wrap:wrap;justify-content:center}
-.secondary{
-  border:1px solid rgba(255,255,255,.2);padding:13px 22px;
-  border-radius:8px;font-size:12px;font-weight:700;
-}
-.secondary:hover{border-color:var(--green)}
-.status{
-  margin-top:65px;border:1px solid var(--line);
-  background:rgba(255,255,255,.035);border-radius:14px;
-  padding:18px 30px;display:flex;gap:35px;flex-wrap:wrap;
-  justify-content:center;
-}
-.status small{display:block;color:var(--muted);font-size:10px;margin-bottom:8px}
-.status strong{font-size:16px}
-.dot{display:inline-block;width:8px;height:8px;background:var(--green);border-radius:50%;margin-right:7px}
-section{padding:95px 8%}
-.section-head{text-align:center;margin-bottom:48px}
-.kicker{color:var(--gold);font-size:10px;letter-spacing:4px;font-weight:800}
-.section-head h2{font-size:clamp(30px,5vw,48px);margin-top:13px}
-.section-head p{color:var(--muted);margin-top:13px;font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{
-  padding:30px;background:linear-gradient(145deg,#151e1a,#0d1210);
-  border:1px solid var(--line);border-radius:15px;
+.logo span {color:var(--green)}
+.nav-links {display:flex;gap:32px;align-items:center}
+.nav-links a {
+  color:#aab5ae;
+  font-size:13px;
   transition:.25s;
 }
-.card:hover{transform:translateY(-6px);border-color:rgba(24,214,154,.5)}
-.card .symbol{font-size:28px;margin-bottom:20px}
-.card h3{font-size:17px;margin-bottom:12px}
-.card p{color:var(--muted);font-size:12px;line-height:1.9}
-.banner{
-  border:1px solid rgba(217,180,91,.3);
-  background:linear-gradient(110deg,rgba(217,180,91,.12),rgba(24,214,154,.06));
-  border-radius:20px;padding:55px 25px;text-align:center;
+.nav-links a:hover {color:var(--green)}
+.nav-button {
+  padding:12px 20px;
+  background:var(--green);
+  color:#06120b;
+  font-weight:800;
+  font-size:12px;
+  border-radius:5px;
+  transition:.25s;
 }
-.banner h2{font-size:clamp(28px,5vw,46px);margin:14px 0}
-.banner p{color:var(--muted);font-size:13px;margin-bottom:25px}
-.rules{max-width:750px;margin:auto;display:grid;gap:12px}
-.rule{
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:10px;padding:19px 22px;color:#c4cec8;font-size:13px;
+.nav-button:hover {
+  background:#fff;
+  transform:translateY(-2px);
 }
-footer{
-  border-top:1px solid var(--line);padding:35px 8%;
-  display:flex;justify-content:space-between;gap:20px;
-  flex-wrap:wrap;color:var(--muted);font-size:11px;
+.menu-btn {
+  display:none;
+  background:none;
+  color:white;
+  border:0;
+  font-size:25px;
+  cursor:pointer;
 }
-@media(max-width:650px){
- nav{padding:0 5%;height:70px}
- .links{display:none}
- .hero{min-height:590px}
- .status{gap:22px}
- section{padding:70px 6%}
+
+/* HERO */
+.hero {
+  min-height:790px;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  padding:145px 0 100px;
+}
+.hero::before {
+  content:"";
+  position:absolute;
+  width:650px;
+  height:650px;
+  border-radius:50%;
+  right:-100px;
+  top:80px;
+  background:radial-gradient(circle,rgba(40,210,119,.16),transparent 68%);
+  filter:blur(12px);
+}
+.hero-grid {
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:55px;
+  align-items:center;
+}
+.eyebrow {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  color:var(--green);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:3px;
+  margin-bottom:25px;
+}
+.eyebrow::before {
+  content:"";
+  width:28px;
+  height:1px;
+  background:var(--green);
+}
+.hero h1 {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(65px,9vw,112px);
+  line-height:.91;
+  letter-spacing:-7px;
+  font-weight:700;
+}
+.hero h1 span {
+  display:block;
+  color:transparent;
+  -webkit-text-stroke:1.5px var(--green);
+}
+.hero-description {
+  color:#9aa79f;
+  max-width:510px;
+  line-height:1.9;
+  font-size:15px;
+  margin:28px 0 32px;
+}
+.hero-actions {display:flex;gap:13px;flex-wrap:wrap}
+.btn {
+  min-height:52px;
+  padding:0 24px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  border-radius:5px;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.7px;
+  transition:.25s;
+}
+.btn-primary {
+  background:var(--green);
+  color:#06120b;
+  box-shadow:0 0 30px rgba(57,229,140,.13);
+}
+.btn-primary:hover {
+  background:#fff;
+  transform:translateY(-3px);
+}
+.btn-outline {
+  border:1px solid rgba(255,255,255,.18);
+  color:white;
+}
+.btn-outline:hover {
+  border-color:var(--green);
+  color:var(--green);
+}
+.hero-note {
+  color:#68756d;
+  font-size:11px;
+  margin-top:25px;
+  letter-spacing:1px;
+}
+
+/* HERO CARD */
+.hero-card {
+  position:relative;
+  min-height:410px;
+  border:1px solid rgba(75,220,143,.2);
+  border-radius:12px;
+  background:
+    linear-gradient(145deg,rgba(27,75,48,.45),rgba(7,15,10,.95) 65%);
+  padding:30px;
+  overflow:hidden;
+  box-shadow:0 30px 100px rgba(0,0,0,.35);
+}
+.hero-card::before {
+  content:"SMX";
+  position:absolute;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:190px;
+  font-weight:800;
+  color:rgba(255,255,255,.025);
+  right:-10px;
+  bottom:10px;
+}
+.card-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.card-label {
+  font-size:10px;
+  letter-spacing:2px;
+  color:#9ca99f;
+}
+.live-dot {
+  width:8px;height:8px;
+  display:inline-block;
+  border-radius:50%;
+  background:var(--gold);
+  margin-right:7px;
+}
+.card-title {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:36px;
+  margin-top:55px;
+}
+.card-subtitle {
+  color:var(--muted);
+  font-size:13px;
+  margin-top:8px;
+}
+.card-divider {
+  height:1px;
+  background:var(--line);
+  margin:30px 0;
+}
+.card-stats {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+.stat-label {
+  color:#84918a;
+  font-size:10px;
+  letter-spacing:1.5px;
+}
+.stat-value {
+  font-size:21px;
+  font-weight:800;
+  margin-top:9px;
+}
+.stat-value small {
+  color:var(--green);
+  font-size:11px;
+}
+.card-bottom {
+  position:absolute;
+  bottom:25px;
+  left:30px;
+  color:#68766d;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+/* SECTION COMMON */
+section {scroll-margin-top:100px}
+.section {padding:115px 0}
+.section-heading {margin-bottom:48px}
+.section-kicker {
+  color:var(--green);
+  font-size:10px;
+  letter-spacing:3px;
+  font-weight:800;
+  margin-bottom:15px;
+}
+.section-heading h2 {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(35px,5vw,55px);
+  letter-spacing:-2px;
+}
+.section-heading p {
+  color:var(--muted);
+  margin-top:14px;
+  line-height:1.8;
+  max-width:570px;
+  font-size:14px;
+}
+
+/* FEATURES */
+.features {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+.feature {
+  min-height:225px;
+  padding:29px;
+  border:1px solid var(--line);
+  background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.008));
+  border-radius:8px;
+  transition:.3s;
+  position:relative;
+  overflow:hidden;
+}
+.feature:hover {
+  transform:translateY(-6px);
+  border-color:rgba(57,229,140,.4);
+  background:rgba(25,80,48,.15);
+}
+.feature-number {
+  color:#53665a;
+  font-size:11px;
+  letter-spacing:2px;
+}
+.feature-icon {
+  font-size:28px;
+  margin:25px 0 15px;
+}
+.feature h3 {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:19px;
+  margin-bottom:10px;
+}
+.feature p {
+  color:var(--muted);
+  line-height:1.7;
+  font-size:12px;
+}
+
+/* WORLD */
+.world {
+  border:1px solid rgba(57,229,140,.18);
+  border-radius:12px;
+  padding:55px;
+  background:
+    radial-gradient(ellipse at 90% 50%,rgba(43,170,100,.17),transparent 40%),
+    linear-gradient(110deg,#0b1710,#08100b);
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:30px;
+  align-items:center;
+}
+.world h2 {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(30px,4vw,45px);
+  letter-spacing:-1.5px;
+}
+.world p {
+  color:var(--muted);
+  max-width:570px;
+  line-height:1.8;
+  font-size:13px;
+  margin-top:15px;
+}
+.world-tag {
+  border:1px solid rgba(57,229,140,.35);
+  color:var(--green);
+  padding:13px 18px;
+  border-radius:5px;
+  font-size:10px;
+  letter-spacing:2px;
+  white-space:nowrap;
+}
+
+/* RULES */
+.rules-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:13px;
+}
+.rule {
+  display:flex;
+  gap:18px;
+  padding:23px;
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:rgba(255,255,255,.018);
+}
+.rule-number {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:20px;
+  color:var(--green);
+  font-weight:700;
+}
+.rule h3 {font-size:14px;margin-bottom:7px}
+.rule p {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+/* COMMUNITY */
+.community {
+  text-align:center;
+  padding:95px 25px;
+  border:1px solid rgba(57,229,140,.2);
+  border-radius:12px;
+  background:
+    radial-gradient(ellipse at 50% 100%,rgba(40,180,105,.15),transparent 65%),
+    #0a110d;
+}
+.community .section-kicker {margin-bottom:18px}
+.community h2 {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(36px,6vw,64px);
+  letter-spacing:-3px;
+}
+.community p {
+  color:var(--muted);
+  margin:18px auto 30px;
+  max-width:520px;
+  line-height:1.8;
+  font-size:14px;
+}
+
+/* FOOTER */
+footer {
+  margin-top:100px;
+  border-top:1px solid var(--line);
+  padding:35px 0;
+}
+.footer-inner {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+.footer-copy {
+  color:#68756d;
+  font-size:11px;
+}
+.footer-brand {
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:800;
+  letter-spacing:3px;
+}
+.footer-brand span {color:var(--green)}
+
+/* ANIMATIONS */
+.reveal {
+  opacity:0;
+  transform:translateY(25px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+@keyframes float {
+  0%,100% {transform:translateY(0)}
+  50% {transform:translateY(-10px)}
+}
+.hero-card {animation:float 6s ease-in-out infinite}
+
+/* MOBILE */
+@media(max-width:850px) {
+  .hero-grid {grid-template-columns:1fr}
+  .hero {min-height:auto;padding-top:155px}
+  .hero-card {max-width:600px;width:100%;margin:auto}
+  .features {grid-template-columns:repeat(2,1fr)}
+  .world {grid-template-columns:1fr}
+  .world-tag {width:max-content}
+}
+@media(max-width:600px) {
+  .nav {height:68px}
+  .menu-btn {display:block}
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:68px;
+    left:0;
+    width:100%;
+    padding:25px;
+    background:#08100b;
+    border-bottom:1px solid var(--line);
+    flex-direction:column;
+    align-items:stretch;
+    gap:22px;
+  }
+  .nav-links.open {display:flex}
+  .nav-button {text-align:center}
+  .hero h1 {font-size:70px;letter-spacing:-5px}
+  .hero-card {min-height:390px;padding:23px}
+  .card-bottom {left:23px}
+  .features {grid-template-columns:1fr}
+  .rules-grid {grid-template-columns:1fr}
+  .section {padding:80px 0}
+  .world {padding:30px}
+  .footer-inner {flex-direction:column;text-align:center}
+  .community {padding:70px 20px}
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation:none!important;
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
 }
 </style>
 </head>
+
 <body>
 
-<nav>
-  <a class="logo" href="#">SMX<span>.</span></a>
-  <div class="links">
-    <a href="#features">Özellikler</a>
-    <a href="#community">Topluluk</a>
-    <a href="#rules">Kurallar</a>
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">SMX<span>.</span></a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Menüyü aç">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#ozellikler">Özellikler</a>
+      <a href="#dunya">SMX Dünyası</a>
+      <a href="#kurallar">Kurallar</a>
+      <a href="https://discord.gg/QU7tncZGu" target="_blank" rel="noopener noreferrer" class="nav-button">TOPLULUĞA KATIL ↗</a>
+    </nav>
   </div>
-  <a class="navbtn" href="#community">SUNUCUYA KATIL</a>
-</nav>
+</header>
 
 <main>
-<div class="hero">
-  <div class="eyebrow">THE NEXT GENERATION NETWORK</div>
-  <h1>SMX SMP</h1>
-  <p>Standartların ötesinde bir Minecraft deneyimi.
-  Kendi hikâyeni yaz, ekonomini kur ve SMX dünyasında yerini al.</p>
-  <div class="actions">
-    <button class="primary" onclick="copyIP()">IP ADRESİNİ KOPYALA</button>
-    <a class="secondary" href="#features">DÜNYAYI KEŞFET</a>
-  </div>
-  <div class="status">
-    <div><small>SUNUCU DURUMU</small><strong><span class="dot"></span>Yakında</strong></div>
-    <div><small>OYUNCULAR</small><strong>-- / 100</strong></div>
-    <div><small>PLATFORM</small><strong>JAVA + BEDROCK</strong></div>
-  </div>
-</div>
+<section class="hero">
+  <div class="container hero-grid">
 
-<section id="features">
-  <div class="section-head">
-    <div class="kicker">PREMIUM EXPERIENCE</div>
-    <h2>Bir sunucudan fazlası.</h2>
-    <p>SMX dünyasında seni bekleyen özel deneyimler.</p>
-  </div>
-  <div class="grid">
-    <div class="card"><div class="symbol">⚔️</div><h3>Rekabetçi PvP</h3><p>Diğer oyuncularla mücadele et ve kendi efsaneni oluştur.</p></div>
-    <div class="card"><div class="symbol">💎</div><h3>Gelişmiş Ekonomi</h3><p>Ticaret yap, para kazan ve kendi imparatorluğunu kur.</p></div>
-    <div class="card"><div class="symbol">🏛️</div><h3>Özel Market</h3><p>Oyuncularla alışveriş yap ve değerli eşyalarını keşfet.</p></div>
-    <div class="card"><div class="symbol">🏆</div><h3>Liderlik Yarışı</h3><p>Başarılarını göster ve sıralamada yüksel.</p></div>
-    <div class="card"><div class="symbol">🛡️</div><h3>Güvenli Bölgeler</h3><p>Emek verdiğin yapıları koru ve güvenle geliş.</p></div>
-    <div class="card"><div class="symbol">🎁</div><h3>Özel Etkinlikler</h3><p>Etkinliklere katıl, ödüller kazan ve topluluğa dahil ol.</p></div>
+    <div>
+      <div class="eyebrow">THE NEXT GENERATION NETWORK</div>
+
+      <h1>BEYOND<span>SURVIVAL.</span></h1>
+
+      <p class="hero-description">
+        Sıradan bir Minecraft sunucusundan çok daha fazlası.
+        Kendi ekonomini kur, rekabete katıl, arkadaşlarınla
+        yeni bir dünyanın hikâyesini yaz. SMX SMP seni bekliyor.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://discord.gg/QU7tncZGu" target="_blank" rel="noopener noreferrer">
+          DISCORD'A KATIL ↗
+        </a>
+        <a class="btn btn-outline" href="#ozellikler">
+          SMX'İ KEŞFET ↓
+        </a>
+      </div>
+
+      <div class="hero-note">JAVA EDITION · BEDROCK EDITION · COMMUNITY</div>
+    </div>
+
+    <div class="hero-card">
+      <div class="card-top">
+        <span class="card-label">SMX NETWORK / STATUS</span>
+        <span class="card-label"><i class="live-dot"></i>HAZIRLANIYOR</span>
+      </div>
+
+      <div class="card-title">YOUR WORLD.</div>
+      <div class="card-subtitle">Your rules. Your legacy.</div>
+
+      <div class="card-divider"></div>
+
+      <div class="card-stats">
+        <div>
+          <div class="stat-label">SERVER STATUS</div>
+          <div class="stat-value">Yakında</div>
+        </div>
+        <div>
+          <div class="stat-label">PLAYER COUNT</div>
+          <div class="stat-value">-- <small>/ --</small></div>
+        </div>
+        <div>
+          <div class="stat-label">JAVA EDITION</div>
+          <div class="stat-value">JAVA</div>
+        </div>
+        <div>
+          <div class="stat-label">BEDROCK</div>
+          <div class="stat-value">BEDROCK</div>
+        </div>
+      </div>
+
+      <div class="card-bottom">SMX SMP — BUILT FOR THE COMMUNITY</div>
+    </div>
+
   </div>
 </section>
 
-<section id="community">
-  <div class="banner">
-    <div class="kicker">JOIN THE COMMUNITY</div>
-    <h2>Hikâyenin bir parçası ol.</h2>
-    <p>SMX SMP açılışına hazırlanıyor. Topluluğumuza katıl!</p>
-   <a class="primary"
-   href="https://discord.gg/QU7tncZGu"
-   target="_blank"
-   rel="noopener noreferrer">
-   DISCORD'A KATIL
-</a>
+<section class="section" id="ozellikler">
+  <div class="container">
+    <div class="section-heading reveal">
+      <div class="section-kicker">01 / THE EXPERIENCE</div>
+      <h2>OYUNUN ÖTESİNE GEÇ.</h2>
+      <p>SMX dünyasında seni bekleyen özellikler ve hedefler. Yeni sistemler sunucu açılışına doğru duyurulacak.</p>
+    </div>
+
+    <div class="features">
+      <article class="feature reveal">
+        <div class="feature-number">FEATURE / 001</div>
+        <div class="feature-icon">⚔️</div>
+        <h3>Rekabetçi PvP</h3>
+        <p>Mücadele et, becerilerini geliştir ve kendi efsaneni oluştur.</p>
+      </article>
+
+      <article class="feature reveal">
+        <div class="feature-number">FEATURE / 002</div>
+        <div class="feature-icon">💎</div>
+        <h3>Gelişmiş Ekonomi</h3>
+        <p>Ticaret yap, para kazan ve kendi ekonomik gücünü oluştur.</p>
+      </article>
+
+      <article class="feature reveal">
+        <div class="feature-number">FEATURE / 003</div>
+        <div class="feature-icon">🏛️</div>
+        <h3>Oyuncu Marketi</h3>
+        <p>Eşyalarını değerlendir, alışveriş yap ve ticaret dünyasına katıl.</p>
+      </article>
+
+      <article class="feature reveal">
+        <div class="feature-number">FEATURE / 004</div>
+        <div class="feature-icon">🏆</div>
+        <h3>Liderlik Yarışı</h3>
+        <p>Başarılarını göster ve topluluğun en iyileri arasında yer al.</p>
+      </article>
+
+      <article class="feature reveal">
+        <div class="feature-number">FEATURE / 005</div>
+        <div class="feature-icon">🛡️</div>
+        <h3>Güvenli Bölgeler</h3>
+        <p>Emek verdiğin yapılarını koru ve dünyanı güvenle geliştir.</p>
+      </article>
+
+      <article class="feature reveal">
+        <div class="feature-number">FEATURE / 006</div>
+        <div class="feature-icon">🎁</div>
+        <h3>Özel Etkinlikler</h3>
+        <p>Topluluk etkinliklerine katıl ve özel ödüller için mücadele et.</p>
+      </article>
+    </div>
   </div>
 </section>
 
-<section id="rules">
-  <div class="section-head">
-    <div class="kicker">FAIR PLAY</div>
-    <h2>SMX Kuralları</h2>
-    <p>Herkes için adil ve eğlenceli bir ortam.</p>
+<section class="section" id="dunya">
+  <div class="container">
+    <div class="world reveal">
+      <div>
+        <div class="section-kicker">02 / THE WORLD</div>
+        <h2>YENİ BİR DÜNYA.<br>YENİ BİR BAŞLANGIÇ.</h2>
+        <p>
+          SMX SMP, Java ve Bedrock oyuncularını aynı toplulukta
+          buluşturmayı hedefliyor. Macera, ekonomi ve rekabet
+          tek bir dünyada buluşacak.
+        </p>
+      </div>
+      <div class="world-tag">COMING SOON</div>
+    </div>
   </div>
-  <div class="rules">
-    <div class="rule">01 — Hile ve oyun açıklarını kötüye kullanmak yasaktır.</div>
-    <div class="rule">02 — Oyunculara ve yetkililere saygılı davran.</div>
-    <div class="rule">03 — Spam ve reklam yapmak yasaktır.</div>
-    <div class="rule">04 — Sunucu ekonomisini istismar etmek yasaktır.</div>
-    <div class="rule">05 — Yetkililerin kararlarına ve sunucu kurallarına uy.</div>
+</section>
+
+<section class="section" id="kurallar">
+  <div class="container">
+    <div class="section-heading reveal">
+      <div class="section-kicker">03 / FAIR PLAY</div>
+      <h2>SMX KURALLARI.</h2>
+      <p>Herkes için adil, güvenli ve eğlenceli bir topluluk oluşturuyoruz.</p>
+    </div>
+
+    <div class="rules-grid">
+      <div class="rule reveal">
+        <div class="rule-number">01</div>
+        <div>
+          <h3>Hile Kullanımı Yasak</h3>
+          <p>Haksız avantaj sağlayan hileler ve oyun açıklarını kötüye kullanmak yasaktır.</p>
+        </div>
+      </div>
+
+      <div class="rule reveal">
+        <div class="rule-number">02</div>
+        <div>
+          <h3>Saygılı Ol</h3>
+          <p>Oyunculara ve yetkililere karşı saygılı davran.</p>
+        </div>
+      </div>
+
+      <div class="rule reveal">
+        <div class="rule-number">03</div>
+        <div>
+          <h3>Spam ve Reklam Yok</h3>
+          <p>Sohbeti rahatsız eden spam ve izinsiz reklam yasaktır.</p>
+        </div>
+      </div>
+
+      <div class="rule reveal">
+        <div class="rule-number">04</div>
+        <div>
+          <h3>Ekonomiyi İstismar Etme</h3>
+          <p>Ekonomik açıkları kullanarak haksız kazanç sağlamak yasaktır.</p>
+        </div>
+      </div>
+
+      <div class="rule reveal">
+        <div class="rule-number">05</div>
+        <div>
+          <h3>Yetkililere Saygı</h3>
+          <p>Sunucu düzeni için alınan kurallara ve kararlara uy.</p>
+        </div>
+      </div>
+
+      <div class="rule reveal">
+        <div class="rule-number">06</div>
+        <div>
+          <h3>Topluluğu Koru</h3>
+          <p>Diğer oyuncuların oyun deneyimini bozacak davranışlardan kaçın.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="community reveal">
+    <div class="section-kicker">04 / JOIN THE COMMUNITY</div>
+    <h2>HİKÂYEN BURADA BAŞLIYOR.</h2>
+    <p>SMX SMP topluluğuna katıl. Duyuruları takip et ve açılışta yerini al.</p>
+    <a class="btn btn-primary" href="https://discord.gg/QU7tncZGu" target="_blank" rel="noopener noreferrer">
+      DISCORD'A KATIL ↗
+    </a>
   </div>
 </section>
 </main>
 
 <footer>
-  <div><strong style="color:#d9b45b;letter-spacing:3px">SMX SMP</strong><br><br>THE NEXT GENERATION NETWORK</div>
-  <div>© 2026 SMX SMP. Tüm hakları saklıdır.</div>
+  <div class="container footer-inner">
+    <div class="footer-brand">SMX<span>.</span></div>
+    <div class="footer-copy">© 2026 SMX SMP. Tüm hakları saklıdır.</div>
+    <a class="footer-copy" href="https://discord.gg/QU7tncZGu" target="_blank" rel="noopener noreferrer">DISCORD ↗</a>
+  </div>
 </footer>
 
 <script>
-function copyIP(){
-  const ip="SUNUCU_IP_BURAYA";
-  if(ip==="SUNUCU_IP_BURAYA"){
-    alert("Sunucu adresimiz açılışta burada olacak!");
-    return;
-  }
-  navigator.clipboard.writeText(ip)
-    .then(()=>alert("Sunucu IP adresi kopyalandı!"))
-    .catch(()=>alert("IP kopyalanamadı."));
-}
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => navLinks.classList.remove("open"));
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
 </script>
+
 </body>
 </html>
