@@ -535,11 +535,11 @@ footer{border-top:1px solid var(--line);padding:30px 0}
 
   // SUPABASE AYARLARI: Publishable Key değerini buraya yaz.
   const SUPABASE_URL = "https://kgkqmakxsxunkqqsmlgb.supabase.co";
-  const SUPABASE_PUBLISHABLE_KEY = "BURAYA_PUBLISHABLE_KEY";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_LFlsUmAKXzvJl1CX7YJctA_NvYzVz0y";
 
   // Bu dosyada Supabase istemcisi yalnızca bir defa oluşturulur.
   const supabaseClient =
-    window.supabase && SUPABASE_PUBLISHABLE_KEY !== "BURAYA_PUBLISHABLE_KEY"
+    window.supabase && SUPABASE_PUBLISHABLE_KEY !== "sb_publishable_LFlsUmAKXzvJl1CX7YJctA_NvYzVz0y"
       ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
       : null;
 
