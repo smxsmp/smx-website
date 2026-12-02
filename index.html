@@ -4,111 +4,207 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SMX SMP | Minecraft Sunucusu</title>
+<meta name="theme-color" content="#080b0b">
+<meta name="description" content="SMX SMP - Yeni nesil Minecraft deneyimi.">
+<title>SMX SMP | Premium Minecraft Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #0b0d12;
-  color: white;
+:root {
+  --bg:#080b0b;
+  --panel:#101715;
+  --green:#18d69a;
+  --gold:#d9b45b;
+  --muted:#899992;
+  --line:rgba(255,255,255,.09);
 }
-header {
-  padding: 22px 8%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #11151e;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:#fff;
+  font-family:Inter,sans-serif;overflow-x:hidden;
 }
-.logo { font-size: 25px; font-weight: bold; color: #65e6a1; }
-nav a { color: white; text-decoration: none; margin-left: 20px; }
-.hero {
-  min-height: 480px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 40px 20px;
-  background: radial-gradient(circle, #183c35, #0b0d12 70%);
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+  radial-gradient(ellipse at 15% 10%,rgba(24,214,154,.12),transparent 38%),
+  radial-gradient(ellipse at 90% 40%,rgba(217,180,91,.08),transparent 35%);
 }
-.hero h1 { font-size: clamp(42px, 8vw, 76px); margin: 0; }
-.hero p { color: #b7c5c1; font-size: 18px; }
-button {
-  border: 0;
-  background: #65e6a1;
-  color: #08130e;
-  padding: 15px 25px;
-  border-radius: 9px;
-  font-weight: bold;
-  cursor: pointer;
+a{color:inherit;text-decoration:none}
+nav{
+  height:82px;padding:0 7%;display:flex;align-items:center;
+  justify-content:space-between;border-bottom:1px solid var(--line);
+  background:rgba(8,11,11,.85);backdrop-filter:blur(20px);
+  position:sticky;top:0;z-index:10;
 }
-section { padding: 55px 8%; text-align: center; }
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 18px;
+.logo{font-size:23px;font-weight:900;letter-spacing:3px}
+.logo span{color:var(--gold)}
+.links{display:flex;gap:28px;color:#b5c1bb;font-size:13px}
+.links a:hover{color:var(--green)}
+.navbtn,.primary{
+  background:linear-gradient(120deg,#d9b45b,#f1d58c);
+  color:#10120e;padding:13px 20px;border-radius:8px;
+  font-weight:800;font-size:12px;border:0;cursor:pointer;
 }
-.card {
-  background: #151b25;
-  padding: 25px;
-  border-radius: 14px;
-  border: 1px solid #293342;
+.hero{
+  min-height:680px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:90px 20px 75px;position:relative;
 }
-.card h3 { color: #65e6a1; }
-footer { padding: 25px; text-align: center; color: #89949f; }
+.eyebrow{
+  color:var(--gold);letter-spacing:5px;font-size:10px;
+  font-weight:800;margin-bottom:25px;
+}
+.hero h1{
+  font-family:"Playfair Display",serif;
+  font-size:clamp(65px,12vw,130px);
+  line-height:1;letter-spacing:-5px;
+  background:linear-gradient(110deg,#fff 15%,#d9b45b 55%,#18d69a 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{color:#a2b0a9;margin:25px 0 35px;line-height:1.9;max-width:540px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;justify-content:center}
+.secondary{
+  border:1px solid rgba(255,255,255,.2);padding:13px 22px;
+  border-radius:8px;font-size:12px;font-weight:700;
+}
+.secondary:hover{border-color:var(--green)}
+.status{
+  margin-top:65px;border:1px solid var(--line);
+  background:rgba(255,255,255,.035);border-radius:14px;
+  padding:18px 30px;display:flex;gap:35px;flex-wrap:wrap;
+  justify-content:center;
+}
+.status small{display:block;color:var(--muted);font-size:10px;margin-bottom:8px}
+.status strong{font-size:16px}
+.dot{display:inline-block;width:8px;height:8px;background:var(--green);border-radius:50%;margin-right:7px}
+section{padding:95px 8%}
+.section-head{text-align:center;margin-bottom:48px}
+.kicker{color:var(--gold);font-size:10px;letter-spacing:4px;font-weight:800}
+.section-head h2{font-size:clamp(30px,5vw,48px);margin-top:13px}
+.section-head p{color:var(--muted);margin-top:13px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{
+  padding:30px;background:linear-gradient(145deg,#151e1a,#0d1210);
+  border:1px solid var(--line);border-radius:15px;
+  transition:.25s;
+}
+.card:hover{transform:translateY(-6px);border-color:rgba(24,214,154,.5)}
+.card .symbol{font-size:28px;margin-bottom:20px}
+.card h3{font-size:17px;margin-bottom:12px}
+.card p{color:var(--muted);font-size:12px;line-height:1.9}
+.banner{
+  border:1px solid rgba(217,180,91,.3);
+  background:linear-gradient(110deg,rgba(217,180,91,.12),rgba(24,214,154,.06));
+  border-radius:20px;padding:55px 25px;text-align:center;
+}
+.banner h2{font-size:clamp(28px,5vw,46px);margin:14px 0}
+.banner p{color:var(--muted);font-size:13px;margin-bottom:25px}
+.rules{max-width:750px;margin:auto;display:grid;gap:12px}
+.rule{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:19px 22px;color:#c4cec8;font-size:13px;
+}
+footer{
+  border-top:1px solid var(--line);padding:35px 8%;
+  display:flex;justify-content:space-between;gap:20px;
+  flex-wrap:wrap;color:var(--muted);font-size:11px;
+}
+@media(max-width:650px){
+ nav{padding:0 5%;height:70px}
+ .links{display:none}
+ .hero{min-height:590px}
+ .status{gap:22px}
+ section{padding:70px 6%}
+}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="logo">SMX SMP</div>
-  <nav>
-    <a href="#ozellikler">Özellikler</a>
-    <a href="#kurallar">Kurallar</a>
-    <a href="#discord">Discord</a>
-  </nav>
-</header>
+<nav>
+  <a class="logo" href="#">SMX<span>.</span></a>
+  <div class="links">
+    <a href="#features">Özellikler</a>
+    <a href="#community">Topluluk</a>
+    <a href="#rules">Kurallar</a>
+  </div>
+  <a class="navbtn" href="#community">SUNUCUYA KATIL</a>
+</nav>
 
+<main>
 <div class="hero">
+  <div class="eyebrow">THE NEXT GENERATION NETWORK</div>
   <h1>SMX SMP</h1>
-  <p>Yeni macera seni bekliyor!</p>
-  <button onclick="copyIP()">SUNUCU IP'SİNİ KOPYALA</button>
-  <p id="copyStatus"></p>
+  <p>Standartların ötesinde bir Minecraft deneyimi.
+  Kendi hikâyeni yaz, ekonomini kur ve SMX dünyasında yerini al.</p>
+  <div class="actions">
+    <button class="primary" onclick="copyIP()">IP ADRESİNİ KOPYALA</button>
+    <a class="secondary" href="#features">DÜNYAYI KEŞFET</a>
+  </div>
+  <div class="status">
+    <div><small>SUNUCU DURUMU</small><strong><span class="dot"></span>Yakında</strong></div>
+    <div><small>OYUNCULAR</small><strong>-- / 100</strong></div>
+    <div><small>PLATFORM</small><strong>JAVA + BEDROCK</strong></div>
+  </div>
 </div>
 
-<section id="ozellikler">
-  <h2>SMX SMP Özellikleri</h2>
-  <div class="cards">
-    <div class="card"><h3>⚔️ PvP</h3><p>Oyuncularla mücadele et.</p></div>
-    <div class="card"><h3>💰 Ekonomi</h3><p>Para kazan ve ticaret yap.</p></div>
-    <div class="card"><h3>🏆 Etkinlikler</h3><p>Ödüllü etkinliklere katıl.</p></div>
+<section id="features">
+  <div class="section-head">
+    <div class="kicker">PREMIUM EXPERIENCE</div>
+    <h2>Bir sunucudan fazlası.</h2>
+    <p>SMX dünyasında seni bekleyen özel deneyimler.</p>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="symbol">⚔️</div><h3>Rekabetçi PvP</h3><p>Diğer oyuncularla mücadele et ve kendi efsaneni oluştur.</p></div>
+    <div class="card"><div class="symbol">💎</div><h3>Gelişmiş Ekonomi</h3><p>Ticaret yap, para kazan ve kendi imparatorluğunu kur.</p></div>
+    <div class="card"><div class="symbol">🏛️</div><h3>Özel Market</h3><p>Oyuncularla alışveriş yap ve değerli eşyalarını keşfet.</p></div>
+    <div class="card"><div class="symbol">🏆</div><h3>Liderlik Yarışı</h3><p>Başarılarını göster ve sıralamada yüksel.</p></div>
+    <div class="card"><div class="symbol">🛡️</div><h3>Güvenli Bölgeler</h3><p>Emek verdiğin yapıları koru ve güvenle geliş.</p></div>
+    <div class="card"><div class="symbol">🎁</div><h3>Özel Etkinlikler</h3><p>Etkinliklere katıl, ödüller kazan ve topluluğa dahil ol.</p></div>
   </div>
 </section>
 
-<section id="kurallar">
-  <h2>Sunucu Kuralları</h2>
-  <p>Hile yasaktır. Saygılı ol. Oyuncuları rahatsız etme.</p>
+<section id="community">
+  <div class="banner">
+    <div class="kicker">JOIN THE COMMUNITY</div>
+    <h2>Hikâyenin bir parçası ol.</h2>
+    <p>SMX SMP açılışına hazırlanıyor. Topluluğumuza katıl!</p>
+    <a class="primary" href="#" onclick="alert('Discord davet bağlantısı yakında eklenecek!');return false;">DISCORD'A KATIL</a>
+  </div>
 </section>
 
-<section id="discord">
-  <h2>Discord Topluluğumuz</h2>
-  <p>Discord davet bağlantımız yakında!</p>
+<section id="rules">
+  <div class="section-head">
+    <div class="kicker">FAIR PLAY</div>
+    <h2>SMX Kuralları</h2>
+    <p>Herkes için adil ve eğlenceli bir ortam.</p>
+  </div>
+  <div class="rules">
+    <div class="rule">01 — Hile ve oyun açıklarını kötüye kullanmak yasaktır.</div>
+    <div class="rule">02 — Oyunculara ve yetkililere saygılı davran.</div>
+    <div class="rule">03 — Spam ve reklam yapmak yasaktır.</div>
+    <div class="rule">04 — Sunucu ekonomisini istismar etmek yasaktır.</div>
+    <div class="rule">05 — Yetkililerin kararlarına ve sunucu kurallarına uy.</div>
+  </div>
 </section>
+</main>
 
-<footer>© 2026 SMX SMP - Tüm hakları saklıdır.</footer>
+<footer>
+  <div><strong style="color:#d9b45b;letter-spacing:3px">SMX SMP</strong><br><br>THE NEXT GENERATION NETWORK</div>
+  <div>© 2026 SMX SMP. Tüm hakları saklıdır.</div>
+</footer>
 
 <script>
-function copyIP() {
-  const ip = "SUNUCU_IP_ADRESIN";
-  navigator.clipboard.writeText(ip).then(() => {
-    document.getElementById("copyStatus").textContent = "IP kopyalandı!";
-  }).catch(() => {
-    document.getElementById("copyStatus").textContent = "IP kopyalanamadı.";
-  });
+function copyIP(){
+  const ip="SUNUCU_IP_BURAYA";
+  if(ip==="SUNUCU_IP_BURAYA"){
+    alert("Sunucu adresimiz açılışta burada olacak!");
+    return;
+  }
+  navigator.clipboard.writeText(ip)
+    .then(()=>alert("Sunucu IP adresi kopyalandı!"))
+    .catch(()=>alert("IP kopyalanamadı."));
 }
 </script>
-
 </body>
 </html>
-
