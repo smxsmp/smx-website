@@ -1,824 +1,135 @@
-
+```html
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080611">
-<meta name="description" content="SMX SMP - Yeni nesil Minecraft deneyimi.">
-<title>SMX SMP | Beyond Limits</title>
-
+<meta name="theme-color" content="#090711">
+<title>SMX SMP | Official Network</title>
+<meta name="description" content="SMX SMP - Yeni nesil Minecraft SMP deneyimi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg:#080611;
-  --panel:rgba(20,15,35,.82);
-  --pink:#ff4fc8;
-  --purple:#a855f7;
-  --blue:#43caff;
-  --green:#45f5ad;
-  --gold:#ffd477;
-  --white:#f8f5ff;
-  --muted:#a49ab8;
-  --line:rgba(255,255,255,.1);
+  --bg:#090711;
+  --panel:#141120;
+  --panel2:#1b162b;
+  --pink:#ff4fbd;
+  --purple:#9b65ff;
+  --blue:#4cc9ff;
+  --text:#f8f4ff;
+  --muted:#a69db8;
+  --border:rgba(255,255,255,.09);
 }
-*{margin:0;padding:0;box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
+  font-family:Inter,Arial,sans-serif;
   background:var(--bg);
-  color:var(--white);
-  font-family:'DM Sans',sans-serif;
+  color:var(--text);
   overflow-x:hidden;
 }
-a{text-decoration:none;color:inherit}
-button,input{font:inherit}
-button{cursor:pointer}
-.container{width:min(1200px,91%);margin:auto}
-
-/* RAINBOW BACKGROUND */
-.aurora{
-  position:fixed;inset:-30%;
-  z-index:-3;pointer-events:none;
-  background:
-    radial-gradient(ellipse at 20% 20%,rgba(255,65,190,.2),transparent 32%),
-    radial-gradient(ellipse at 75% 25%,rgba(100,70,255,.22),transparent 35%),
-    radial-gradient(ellipse at 55% 75%,rgba(35,190,255,.16),transparent 35%),
-    radial-gradient(ellipse at 15% 80%,rgba(45,255,170,.12),transparent 30%);
-  filter:blur(55px);
-  animation:auroraMove 15s ease-in-out infinite alternate;
-}
-@keyframes auroraMove{
-  0%{transform:translate(-3%,-2%) rotate(0deg) scale(1)}
-  100%{transform:translate(3%,3%) rotate(12deg) scale(1.15)}
-}
-body:after{
+body:before{
   content:"";position:fixed;inset:0;z-index:-2;
-  pointer-events:none;
-  background:linear-gradient(180deg,rgba(8,6,17,.35),#080611 90%);
+  background:
+  radial-gradient(ellipse at 15% 10%,rgba(155,101,255,.18),transparent 40%),
+  radial-gradient(ellipse at 85% 30%,rgba(255,79,189,.13),transparent 38%),
+  radial-gradient(ellipse at 50% 100%,rgba(76,201,255,.10),transparent 45%);
 }
-.rainbow-line{
-  height:3px;width:100%;
-  background:linear-gradient(90deg,#ff4fc8,#a855f7,#43caff,#45f5ad,#ffd477,#ff4fc8);
-  background-size:300%;
-  animation:rainbow 7s linear infinite;
-}
-@keyframes rainbow{to{background-position:300% 0}}
-
-/* NAV */
-header{
-  position:fixed;top:0;left:0;width:100%;z-index:100;
-  background:rgba(8,6,17,.76);
-  backdrop-filter:blur(22px);
-  border-bottom:1px solid var(--line);
-}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
 .nav{
-  height:78px;display:flex;align-items:center;
-  justify-content:space-between;gap:20px;
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:17px 7%;
+  background:rgba(9,7,17,.82);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
 }
-.logo{
-  font:800 27px 'Space Grotesk';
-  letter-spacing:3px;
-}
-.logo span{
-  background:linear-gradient(90deg,var(--pink),var(--purple),var(--blue));
-  -webkit-background-clip:text;color:transparent;
-}
-.nav-links{display:flex;align-items:center;gap:27px}
-.nav-links a{
-  font-size:12px;color:#c3bad3;transition:.2s;
-}
-.nav-links a:hover{color:var(--pink)}
-.nav-actions{display:flex;gap:10px;align-items:center}
-.small-btn{
-  border:1px solid var(--line);background:rgba(255,255,255,.05);
-  color:white;padding:11px 16px;border-radius:8px;
-  font-size:11px;font-weight:800;
-}
-.small-btn:hover{border-color:var(--pink);color:var(--pink)}
-.gradient-btn{
-  border:0;color:white;
-  background:linear-gradient(100deg,#ed42bb,#9853f6);
-  padding:13px 20px;border-radius:8px;
-  font-weight:800;font-size:11px;
-  box-shadow:0 0 25px rgba(230,65,195,.2);
-  transition:.25s;
-}
-.gradient-btn:hover{transform:translateY(-3px);box-shadow:0 0 35px rgba(230,65,195,.4)}
-.menu-btn{display:none;background:none;color:white;border:0;font-size:25px}
-
-/* HERO */
-.hero{
-  min-height:850px;padding:170px 0 100px;
-  display:flex;align-items:center;position:relative;
-}
-.hero-grid{
-  display:grid;grid-template-columns:1.1fr .9fr;
-  gap:55px;align-items:center;
-}
-.pill{
-  display:inline-flex;align-items:center;gap:9px;
-  border:1px solid rgba(255,79,200,.3);
-  background:rgba(255,79,200,.08);
-  color:#ff8bd9;padding:10px 15px;border-radius:30px;
-  font-size:10px;font-weight:800;letter-spacing:2px;
-}
-.pulse{
-  width:7px;height:7px;background:var(--green);
-  border-radius:50%;box-shadow:0 0 12px var(--green);
-}
-.hero h1{
-  font:700 clamp(65px,9vw,112px)/.92 'Space Grotesk';
-  letter-spacing:-7px;margin-top:28px;
-}
-.hero h1 span{
-  display:block;
-  background:linear-gradient(90deg,#ff55c9,#a76aff,#48cfff);
-  -webkit-background-clip:text;color:transparent;
-  filter:drop-shadow(0 0 22px rgba(255,79,200,.18));
-}
-.hero-text{
-  max-width:540px;color:var(--muted);
-  line-height:1.9;font-size:14px;margin:27px 0 30px;
-}
-.hero-buttons{display:flex;gap:13px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--pink)}
+.navlinks{display:flex;gap:27px;color:var(--muted);font-size:13px;font-weight:700}
+.navlinks a:hover{color:white}
+.navright{display:flex;gap:10px;align-items:center}
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;
-  padding:16px 23px;border-radius:9px;
-  font-size:11px;font-weight:800;letter-spacing:.7px;
-  transition:.25s;
+  border:1px solid var(--border);padding:11px 17px;border-radius:12px;
+  color:white;background:rgba(255,255,255,.05);font-weight:800;font-size:12px;
+  transition:.2s;
 }
-.btn:hover{transform:translateY(-4px)}
-.btn-main{
-  background:linear-gradient(100deg,#ff4fc8,#9254ff);
-  box-shadow:0 10px 35px rgba(255,79,200,.2);
+.btn:hover{transform:translateY(-2px);border-color:var(--pink)}
+.primary{
+  border:0;background:linear-gradient(110deg,var(--purple),var(--pink));
+  box-shadow:0 8px 30px rgba(255,79,189,.18);
 }
-.btn-secondary{
-  border:1px solid var(--line);
-  background:rgba(255,255,255,.04);
-}
-.hero-mini{
-  display:flex;gap:24px;flex-wrap:wrap;
-  margin-top:32px;color:#aaa0bd;font-size:10px;
-  letter-spacing:1px;
-}
-
-/* HERO PANEL */
-.hero-panel{
-  position:relative;padding:30px;
-  border:1px solid rgba(255,79,200,.25);
-  border-radius:19px;
-  background:linear-gradient(145deg,rgba(48,25,68,.85),rgba(13,11,27,.9));
-  box-shadow:0 30px 100px rgba(0,0,0,.4),0 0 45px rgba(168,85,247,.1);
-  overflow:hidden;
-}
-.hero-panel:before{
-  content:"";position:absolute;width:260px;height:260px;
-  background:rgba(255,79,200,.2);filter:blur(90px);
-  right:-90px;top:-100px;
-}
-.panel-top{display:flex;justify-content:space-between;align-items:center}
-.panel-label{font-size:10px;color:#b8accb;letter-spacing:2px}
-.panel-status{font-size:10px;color:var(--green)}
-.panel-logo{
-  font:800 64px 'Space Grotesk';letter-spacing:-4px;
-  margin-top:65px;
-  background:linear-gradient(90deg,#fff,#ff6ed2,#a98aff);
-  -webkit-background-clip:text;color:transparent;
-}
-.panel-sub{color:var(--muted);font-size:12px}
-.panel-divider{height:1px;background:var(--line);margin:28px 0}
-.panel-stats{display:grid;grid-template-columns:1fr 1fr;gap:25px}
-.panel-stat span{font-size:9px;color:#9489a8;letter-spacing:1.5px}
-.panel-stat strong{display:block;font-size:22px;margin-top:8px}
-.panel-foot{margin-top:35px;color:#81768f;font-size:9px;letter-spacing:2px}
-
-/* SECTIONS */
-section{scroll-margin-top:100px}
-.section{padding:110px 0}
-.heading{margin-bottom:45px}
-.kicker{
-  color:var(--pink);font-size:10px;
-  font-weight:800;letter-spacing:3px;margin-bottom:14px;
-}
-.heading h2{
-  font:700 clamp(35px,5vw,55px) 'Space Grotesk';
-  letter-spacing:-2px;
-}
-.heading p{color:var(--muted);font-size:13px;line-height:1.8;margin-top:13px;max-width:600px}
-
-/* FEATURE CARDS */
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.feature{
-  padding:29px;min-height:230px;
-  background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018));
-  border:1px solid var(--line);border-radius:14px;
-  position:relative;overflow:hidden;transition:.3s;
-}
-.feature:after{
-  content:"";position:absolute;width:140px;height:140px;
-  right:-70px;bottom:-80px;background:var(--glow,var(--pink));
-  filter:blur(70px);opacity:.3;
-}
-.feature:hover{transform:translateY(-8px);border-color:var(--glow,var(--pink))}
-.feature-icon{font-size:30px;margin:25px 0 17px}
-.feature small{font-size:9px;color:var(--glow,var(--pink));letter-spacing:2px}
-.feature h3{font:700 19px 'Space Grotesk';margin-bottom:10px}
-.feature p{color:var(--muted);font-size:12px;line-height:1.8}
-
-/* RANK MARKET */
-.market-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.rank{
-  padding:30px 25px;border:1px solid var(--line);
-  border-radius:15px;background:rgba(255,255,255,.035);
-  position:relative;overflow:hidden;transition:.3s;
-}
-.rank:hover{transform:translateY(-8px)}
-.rank.vip{--rank:#ff7bcb}
-.rank.elite{--rank:#a78bfa}
-.rank.legend{--rank:#ffd477;border-color:rgba(255,212,119,.3)}
-.rank-label{
-  color:var(--rank);font-size:10px;
-  font-weight:800;letter-spacing:3px;
-}
-.rank h3{font:700 32px 'Space Grotesk';margin:16px 0 8px}
-.rank-price{font-size:25px;font-weight:800;color:var(--rank)}
-.rank-price small{font-size:10px;color:var(--muted)}
-.rank ul{list-style:none;margin:25px 0}
-.rank li{font-size:12px;color:#c2b9d0;padding:10px 0;border-bottom:1px solid var(--line)}
-.rank li:before{content:"✦";color:var(--rank);margin-right:10px}
-.rank button{width:100%;background:transparent;border:1px solid var(--rank);color:var(--rank);padding:14px;border-radius:8px;font-weight:800}
-.rank button:hover{background:var(--rank);color:#100b18}
-.market-note{font-size:11px;color:var(--muted);margin-top:22px;line-height:1.8}
-
-/* WORLD */
-.world-box{
-  border:1px solid rgba(168,85,247,.3);border-radius:18px;
-  padding:55px;background:
-  radial-gradient(ellipse at 90% 50%,rgba(255,79,200,.13),transparent 40%),
-  linear-gradient(110deg,rgba(32,19,51,.95),rgba(13,10,27,.95));
-  display:flex;justify-content:space-between;align-items:center;gap:30px;
-}
-.world-box h2{font:700 clamp(30px,4vw,45px) 'Space Grotesk'}
-.world-box p{color:var(--muted);font-size:13px;line-height:1.8;max-width:580px;margin-top:15px}
-.coming{
-  white-space:nowrap;border:1px solid var(--pink);
-  color:#ff8bd9;border-radius:8px;padding:15px;
-  font-size:10px;letter-spacing:2px;
-}
-
-/* LEADERBOARD */
-.leaderboard{
-  border:1px solid var(--line);border-radius:14px;
-  background:rgba(255,255,255,.025);overflow:hidden;
-}
-.leader-row{
-  display:grid;grid-template-columns:70px 1fr 120px;
-  padding:19px 24px;border-bottom:1px solid var(--line);
-  align-items:center;font-size:12px;
-}
-.leader-row:last-child{border:0}
-.leader-head{color:var(--muted);font-size:10px;letter-spacing:2px}
-.leader-row strong{color:var(--gold)}
-.empty-board{text-align:center;padding:35px;color:var(--muted);font-size:12px}
-
-/* COMMUNITY */
-.community{
-  text-align:center;padding:90px 25px;
-  border:1px solid rgba(255,79,200,.25);
-  border-radius:18px;
-  background:radial-gradient(ellipse at 50% 100%,rgba(168,85,247,.2),transparent 65%),rgba(20,13,34,.85);
-}
-.community h2{font:700 clamp(35px,6vw,62px) 'Space Grotesk';letter-spacing:-3px}
-.community p{max-width:550px;margin:18px auto 28px;color:var(--muted);font-size:13px;line-height:1.8}
-
-/* MODAL / AUTH */
-.modal{
-  position:fixed;inset:0;z-index:300;
-  display:none;align-items:center;justify-content:center;
-  padding:20px;background:rgba(0,0,0,.78);
-  backdrop-filter:blur(12px);
-}
-.modal.open{display:flex}
-.modal-card{
-  width:min(440px,100%);padding:30px;
-  background:#151025;border:1px solid rgba(255,79,200,.35);
-  border-radius:17px;box-shadow:0 25px 100px #000;
+.primary:hover{filter:brightness(1.13)}
+.hero{
+  min-height:650px;padding:110px 8% 80px;
+  display:flex;align-items:center;justify-content:center;text-align:center;
   position:relative;
 }
-.modal-close{
-  position:absolute;right:18px;top:15px;
-  border:0;background:none;color:white;font-size:23px;
+.hero-inner{max-width:850px}
+.tag{
+  display:inline-block;border:1px solid rgba(255,79,189,.35);
+  background:rgba(255,79,189,.08);color:#ff9bdc;
+  padding:9px 15px;border-radius:30px;font-size:11px;font-weight:800;
+  letter-spacing:2px;margin-bottom:25px;
 }
-.modal-card h2{font:700 27px 'Space Grotesk';margin-bottom:8px}
-.modal-card>p{color:var(--muted);font-size:12px;margin-bottom:22px;line-height:1.6}
-.auth-input{
-  width:100%;padding:14px;margin:7px 0;
-  border-radius:8px;border:1px solid var(--line);
-  background:#0d0a18;color:white;outline:none;
+.hero h1{font-size:clamp(48px,9vw,100px);font-weight:900;letter-spacing:-6px;line-height:1}
+.gradient{
+  background:linear-gradient(90deg,#fff,var(--pink),var(--purple),var(--blue));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-.auth-input:focus{border-color:var(--pink)}
-.auth-submit{width:100%;margin-top:12px}
-.auth-switch{text-align:center;color:var(--muted);font-size:11px;margin-top:17px}
-.auth-switch button{background:none;border:0;color:var(--pink);font-weight:800}
-.auth-message{font-size:11px;color:var(--green);margin-top:12px;line-height:1.6}
-.profile-info{
-  display:flex;align-items:center;gap:15px;margin:20px 0;
+.hero p{max-width:610px;margin:25px auto;color:var(--muted);line-height:1.8;font-size:15px}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+.actions .btn{padding:16px 23px}
+.status{
+  margin:45px auto 0;display:inline-flex;align-items:center;gap:9px;
+  color:#c6bbd8;font-size:12px;background:rgba(255,255,255,.04);
+  border:1px solid var(--border);padding:12px 17px;border-radius:30px;
 }
-.avatar{
-  width:65px;height:65px;border-radius:50%;object-fit:cover;
-  background:linear-gradient(135deg,var(--pink),var(--purple));
-  border:2px solid var(--pink);
+.dot{width:8px;height:8px;background:#777;border-radius:50%}
+.dot.online{background:#43ed9b;box-shadow:0 0 12px #43ed9b}
+.section{padding:75px 8%;max-width:1400px;margin:auto}
+.section-head{text-align:center;margin-bottom:38px}
+.eyebrow{color:var(--pink);font-size:11px;font-weight:900;letter-spacing:3px}
+.section h2{font-size:clamp(28px,5vw,43px);font-weight:900;margin-top:12px}
+.section-head p{color:var(--muted);margin-top:12px;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{
+  background:linear-gradient(145deg,rgba(30,24,46,.95),rgba(15,12,25,.95));
+  border:1px solid var(--border);border-radius:20px;padding:27px;
+  transition:.25s;position:relative;overflow:hidden;
 }
-.profile-name{font-weight:800;font-size:17px}
-.profile-meta{font-size:11px;color:var(--muted);margin-top:5px}
-
-/* FOOTER */
-footer{border-top:1px solid var(--line);margin-top:100px;padding:35px 0}
-.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px}
-.footer-copy{font-size:10px;color:#827891}
-.footer-brand{font:800 24px 'Space Grotesk';letter-spacing:3px}
-.footer-brand span{color:var(--pink)}
-
-/* ANIMATIONS */
-.reveal{opacity:0;transform:translateY(25px);transition:.7s}
-.reveal.visible{opacity:1;transform:translateY(0)}
-@keyframes float{50%{transform:translateY(-12px)}}
-.hero-panel{animation:float 6s ease-in-out infinite}
-
-/* MOBILE */
-@media(max-width:900px){
- .hero-grid{grid-template-columns:1fr}
- .hero-panel{max-width:600px;width:100%;margin:auto}
- .features,.market-grid{grid-template-columns:repeat(2,1fr)}
- .world-box{flex-direction:column;align-items:flex-start}
+.card:hover{transform:translateY(-5px);border-color:rgba(255,79,189,.4)}
+.card-icon{font-size:30px;margin-bottom:18px}
+.card h3{font-size:17px;margin-bottom:10px}
+.card p{font-size:12px;color:var(--muted);line-height:1.8}
+.market{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.product{padding:30px;border-radius:20px;background:var(--panel);border:1px solid var(--border)}
+.product.featured{border-color:var(--pink);box-shadow:0 0 35px rgba(255,79,189,.10)}
+.product small{color:var(--pink);font-weight:900;letter-spacing:2px}
+.product h3{font-size:27px;margin:15px 0}
+.product p{color:var(--muted);font-size:12px;line-height:1.8;min-height:65px}
+.product ul{list-style:none;margin:20px 0;color:#ddd4eb;font-size:12px;line-height:2.3}
+.product li:before{content:"✦ ";color:var(--pink)}
+.product .btn{width:100%;margin-top:10px}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:16px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;min-width:500px}
+th,td{padding:17px;text-align:left;border-bottom:1px solid var(--border);font-size:12px}
+th{color:var(--pink);font-size:10px;letter-spacing:1px}
+td{color:#ddd5e9}
+.empty{text-align:center;color:var(--muted);padding:30px}
+.discord{
+  text-align:center;padding:65px 25px;border:1px solid var(--border);
+  border-radius:24px;background:linear-gradient(120deg,rgba(155,101,255,.14),rgba(255,79,189,.10));
 }
-@media(max-width:650px){
- .nav{height:68px}
- .menu-btn{display:block}
- .nav-links{
-  display:none;position:absolute;top:68px;left:0;width:100%;
-  padding:25px;background:#100b1c;border-bottom:1px solid var(--line);
-  flex-direction:column;align-items:stretch;
- }
- .nav-links.open{display:flex}
- .nav-actions .small-btn{display:none}
- .hero{padding-top:140px;min-height:auto}
- .hero h1{font-size:67px;letter-spacing:-5px}
- .features,.market-grid{grid-template-columns:1fr}
- .section{padding:80px 0}
- .world-box{padding:30px}
- .footer-inner{flex-direction:column;text-align:center}
- .community{padding:65px 20px}
- .leader-row{grid-template-columns:45px 1fr 75px;padding:15px;font-size:10px}
+.discord p{color:var(--muted);font-size:13px;margin:15px auto 25px;max-width:500px;line-height:1.8}
+footer{padding:35px 8%;border-top:1px solid var(--border);color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.modal{
+  display:none;position:fixed;inset:0;z-index:100;
+  background:rgba(0,0,0,.78);backdrop-filter:blur(10px);
+  align-items:center;justify-content:center;padding:18px;
 }
-@media(prefers-reduced-motion:reduce){
- *,*:before,*:after{animation:none!important;transition:none!important}
-}
-</style>
-</head>
-
-<body>
-<div class="aurora"></div>
-<div class="rainbow-line"></div>
-
-<header>
- <div class="container nav">
-  <a class="logo" href="#">SMX<span>.</span></a>
-  <button class="menu-btn" id="menuBtn">☰</button>
-  <nav class="nav-links" id="navLinks">
-   <a href="#ozellikler">Özellikler</a>
-   <a href="#market">Market</a>
-   <a href="#dunya">Dünya</a>
-   <a href="#siralama">Sıralama</a>
-   <a href="https://discord.gg/QU7tncZGu" target="_blank">Discord ↗</a>
-  </nav>
-  <div class="nav-actions">
-   <button class="small-btn" id="loginOpen">GİRİŞ YAP</button>
-   <button class="gradient-btn" id="registerOpen">HESAP OLUŞTUR ↗</button>
-   <button class="small-btn" id="profileOpen" style="display:none">PROFİLİM</button>
-  </div>
- </div>
-</header>
-
-<main>
-<section class="hero">
- <div class="container hero-grid">
-  <div>
-   <div class="pill"><span class="pulse"></span> THE NEXT GENERATION NETWORK</div>
-   <h1>BEYOND<span>LIMITS.</span></h1>
-   <p class="hero-text">
-    Sıradan bir Minecraft sunucusundan çok daha fazlası.
-    Kendi ekonomini kur, rekabete katıl, arkadaşlarınla yeni
-    bir dünyanın hikâyesini yaz. SMX SMP'de sınırları sen belirle.
-   </p>
-   <div class="hero-buttons">
-    <a class="btn btn-main" href="https://discord.gg/QU7tncZGu" target="_blank">DISCORD'A KATIL ↗</a>
-    <a class="btn btn-secondary" href="#ozellikler">DÜNYAYI KEŞFET ↓</a>
-   </div>
-   <div class="hero-mini">
-    <span>✦ JAVA EDITION</span><span>✦ BEDROCK</span><span>✦ COMMUNITY</span>
-   </div>
-  </div>
-
-  <div class="hero-panel">
-   <div class="panel-top">
-    <span class="panel-label">SMX NETWORK / SYSTEM</span>
-    <span class="panel-status">● HAZIRLANIYOR</span>
-   </div>
-   <div class="panel-logo">SMX SMP</div>
-   <div class="panel-sub">Your world. Your rules. Your legacy.</div>
-   <div class="panel-divider"></div>
-   <div class="panel-stats">
-    <div class="panel-stat"><span>SERVER STATUS</span><strong>Yakında</strong></div>
-    <div class="panel-stat"><span>ONLINE PLAYERS</span><strong>-- / --</strong></div>
-    <div class="panel-stat"><span>JAVA EDITION</span><strong>JAVA</strong></div>
-    <div class="panel-stat"><span>BEDROCK</span><strong>SUPPORTED*</strong></div>
-   </div>
-   <div class="panel-foot">A NEW ERA IS COMING · SMX NETWORK</div>
-  </div>
- </div>
-</section>
-
-<section class="section" id="ozellikler">
- <div class="container">
-  <div class="heading reveal">
-   <div class="kicker">01 / THE EXPERIENCE</div>
-   <h2>OYUNUN ÖTESİNE GEÇ.</h2>
-   <p>SMX dünyasında macera, ekonomi ve rekabet bir araya geliyor.</p>
-  </div>
-  <div class="features">
-   <article class="feature reveal" style="--glow:#ff4fc8">
-    <small>FEATURE / 001</small><div class="feature-icon">⚔️</div>
-    <h3>Rekabetçi PvP</h3><p>Mücadele et, becerilerini geliştir ve kendi efsaneni oluştur.</p>
-   </article>
-   <article class="feature reveal" style="--glow:#43caff">
-    <small>FEATURE / 002</small><div class="feature-icon">💎</div>
-    <h3>Gelişmiş Ekonomi</h3><p>Ticaret yap, para kazan ve kendi ekonomik gücünü oluştur.</p>
-   </article>
-   <article class="feature reveal" style="--glow:#a855f7">
-    <small>FEATURE / 003</small><div class="feature-icon">🏛️</div>
-    <h3>Oyuncu Marketi</h3><p>Eşyalarını değerlendir ve ticaret dünyasına katıl.</p>
-   </article>
-   <article class="feature reveal" style="--glow:#ffd477">
-    <small>FEATURE / 004</small><div class="feature-icon">🏆</div>
-    <h3>Liderlik Yarışı</h3><p>Başarılarını göster ve en iyiler arasında yer al.</p>
-   </article>
-   <article class="feature reveal" style="--glow:#45f5ad">
-    <small>FEATURE / 005</small><div class="feature-icon">🛡️</div>
-    <h3>Güvenli Bölgeler</h3><p>Emek verdiğin yapılarını koru ve dünyanı geliştir.</p>
-   </article>
-   <article class="feature reveal" style="--glow:#ff8b54">
-    <small>FEATURE / 006</small><div class="feature-icon">🎁</div>
-    <h3>Özel Etkinlikler</h3><p>Topluluk etkinliklerine katıl ve özel ödüller kazan.</p>
-   </article>
-  </div>
- </div>
-</section>
-
-<section class="section" id="market">
- <div class="container">
-  <div class="heading reveal">
-   <div class="kicker">02 / SMX STORE</div>
-   <h2>RÜTBENİ SEÇ.</h2>
-   <p>SMX marketinde seni bekleyen özel üyelik seçenekleri.</p>
-  </div>
-  <div class="market-grid">
-   <article class="rank vip reveal">
-    <div class="rank-label">✦ STARTER RANK</div>
-    <h3>VIP</h3><div class="rank-price">Yakında <small>/ fiyat</small></div>
-    <ul><li>Özel VIP etiketi</li><li>Özel sohbet rengi</li><li>VIP ayrıcalıkları</li></ul>
-    <button onclick="marketNotice()">ÇOK YAKINDA</button>
-   </article>
-   <article class="rank elite reveal">
-    <div class="rank-label">✦ PREMIUM RANK</div>
-    <h3>ELITE</h3><div class="rank-price">Yakında <small>/ fiyat</small></div>
-    <ul><li>Özel ELITE etiketi</li><li>Gelişmiş ayrıcalıklar</li><li>Özel kozmetik hakları</li></ul>
-    <button onclick="marketNotice()">ÇOK YAKINDA</button>
-   </article>
-   <article class="rank legend reveal">
-    <div class="rank-label">✦ ULTIMATE RANK</div>
-    <h3>LEGEND</h3><div class="rank-price">Yakında <small>/ fiyat</small></div>
-    <ul><li>Özel LEGEND etiketi</li><li>En üst üyelik seviyesi</li><li>Özel kozmetik hakları</li></ul>
-    <button onclick="marketNotice()">ÇOK YAKINDA</button>
-   </article>
-  </div>
-  <p class="market-note">Market henüz açılmadı. Fiyatlar ve satın alma sistemi daha sonra duyurulacak. Rütbeler oyun dengesini bozmayacak şekilde tasarlanmalıdır.</p>
- </div>
-</section>
-
-<section class="section" id="dunya">
- <div class="container">
-  <div class="world-box reveal">
-   <div>
-    <div class="kicker">03 / THE WORLD</div>
-    <h2>YENİ BİR DÜNYA.<br>YENİ BİR BAŞLANGIÇ.</h2>
-    <p>Java ve Bedrock oyuncularını aynı toplulukta buluşturmayı hedefliyoruz. Macera, ekonomi ve rekabet tek bir dünyada buluşacak.</p>
-   </div>
-   <div class="coming">COMING SOON ✦</div>
-  </div>
- </div>
-</section>
-
-<section class="section" id="siralama">
- <div class="container">
-  <div class="heading reveal">
-   <div class="kicker">04 / LEADERBOARD</div>
-   <h2>EN İYİ OYUNCULAR.</h2>
-   <p>Sunucu açıldığında oyuncu istatistikleri burada gösterilecek.</p>
-  </div>
-  <div class="leaderboard reveal">
-   <div class="leader-row leader-head"><span>#</span><span>OYUNCU</span><span>PUAN</span></div>
-   <div class="empty-board">🏆 Sıralama sunucu açıldığında aktif olacak.</div>
-  </div>
- </div>
-</section>
-
-<section class="container">
- <div class="community reveal">
-  <div class="kicker">05 / JOIN THE COMMUNITY</div>
-  <h2>HİKÂYEN BURADA BAŞLIYOR.</h2>
-  <p>SMX SMP topluluğuna katıl. Duyuruları takip et ve açılışta yerini al.</p>
-  <a class="btn btn-main" href="https://discord.gg/QU7tncZGu" target="_blank">DISCORD'A KATIL ↗</a>
- </div>
-</section>
-</main>
-
-<footer>
- <div class="container footer-inner">
-  <div class="footer-brand">SMX<span>.</span></div>
-  <div class="footer-copy">© 2026 SMX SMP. Tüm hakları saklıdır.</div>
-  <a class="footer-copy" href="https://discord.gg/QU7tncZGu" target="_blank">DISCORD ↗</a>
- </div>
-</footer>
-
-<!-- AUTH MODAL -->
-<div class="modal" id="authModal">
- <div class="modal-card">
-  <button class="modal-close" id="modalClose">×</button>
-  <h2 id="modalTitle">SMX HESABI</h2>
-  <p id="modalDesc">SMX dünyasına katılmak için hesabına giriş yap.</p>
-  <div id="authFields">
-   <input class="auth-input" id="username" placeholder="Site kullanıcı adı" maxlength="20">
-   <input class="auth-input" id="email" type="email" placeholder="E-posta adresin">
-   <input class="auth-input" id="password" type="password" placeholder="Şifren" minlength="8">
-  </div>
-  <button class="gradient-btn auth-submit" id="authSubmit">GİRİŞ YAP</button>
-  <div class="auth-switch" id="authSwitch">Hesabın yok mu? <button id="switchMode">Kayıt ol</button></div>
-  <div class="auth-message" id="authMessage" aria-live="polite"></div>
- </div>
-</div>
-
-<!-- PROFILE MODAL -->
-<div class="modal" id="profileModal">
- <div class="modal-card">
-  <button class="modal-close" id="profileClose">×</button>
-  <h2>OYUNCU PROFİLİ</h2>
-  <div class="profile-info">
-   <img class="avatar" id="avatarPreview" src="https://mc-heads.net/avatar/Steve/100" alt="Profil fotoğrafı">
-   <div><div class="profile-name" id="profileName">Oyuncu</div><div class="profile-meta" id="profileEmail"></div></div>
-  </div>
-  <input class="auth-input" id="profileUsername" placeholder="Site kullanıcı adın">
-  <input class="auth-input" id="minecraftName" placeholder="Minecraft kullanıcı adın">
-  <input class="auth-input" id="avatarUrl" placeholder="Profil fotoğrafı URL'si (isteğe bağlı)">
-  <button class="gradient-btn auth-submit" id="saveProfile">PROFİLİ KAYDET</button>
-  <button class="small-btn auth-submit" id="logoutBtn">ÇIKIŞ YAP</button>
-  <div class="auth-message" id="profileMessage" aria-live="polite"></div>
- </div>
-</div>
-
-<script>
-const SUPABASE_URL = "https://kgkqmakxsxunkqqsmlgb.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_LFlsUmAKXzvJl1CX7YJctA_NvYzVz0y";
-
-const supabaseReady =
-  SUPABASE_PUBLISHABLE_KEY !== "BURAYA_PUBLISHABLE_KEY" &&
-  SUPABASE_PUBLISHABLE_KEY.startsWith("sb_publishable_");
-
-const supabase = supabaseReady
-  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
-  : null;
-
-let currentUser = null;
-let isRegister = false;
-let currentProfile = null;
-
-const $ = id => document.getElementById(id);
-const authModal = $("authModal");
-const profileModal = $("profileModal");
-
-function marketNotice(){
- alert("SMX Market henüz açılmadı. Duyurular için Discord sunucumuza katıl!");
-}
-
-function openAuth(register){
- isRegister = register;
- $("modalTitle").textContent = register ? "HESAP OLUŞTUR" : "TEKRAR HOŞ GELDİN";
- $("modalDesc").textContent = register
-  ? "SMX hesabını oluştur ve topluluğa katıl."
-  : "SMX hesabına giriş yap.";
- $("username").style.display = register ? "block" : "none";
- $("authSubmit").textContent = register ? "HESAP OLUŞTUR" : "GİRİŞ YAP";
- $("authSwitch").innerHTML = register
-  ? 'Zaten hesabın var mı? <button id="switchMode">Giriş yap</button>'
-  : 'Hesabın yok mu? <button id="switchMode">Kayıt ol</button>';
- $("authMessage").textContent = "";
- $("switchMode").onclick = () => openAuth(!isRegister);
- authModal.classList.add("open");
-}
-
-function closeModal(modal){modal.classList.remove("open")}
-
-$("loginOpen").onclick = () => openAuth(false);
-$("registerOpen").onclick = () => openAuth(true);
-$("modalClose").onclick = () => closeModal(authModal);
-$("profileClose").onclick = () => closeModal(profileModal);
-$("profileOpen").onclick = () => openProfile();
-
-$("authSubmit").onclick = async () => {
- if(!supabase){
-  $("authMessage").textContent = "Önce kodda BURAYA_PUBLISHABLE_KEY yazan yere Supabase Publishable Key'ini ekle.";
-  return;
- }
-
- const email = $("email").value.trim();
- const password = $("password").value;
- const username = $("username").value.trim();
-
- if(!email || !password || (isRegister && !username)){
-  $("authMessage").textContent = "Lütfen gerekli alanları doldur.";
-  return;
- }
- if(password.length < 8){
-  $("authMessage").textContent = "Şifren en az 8 karakter olmalı.";
-  return;
- }
- if(isRegister && !/^[a-zA-Z0-9_]{3,20}$/.test(username)){
-  $("authMessage").textContent = "Kullanıcı adı 3-20 karakter olmalı; harf, rakam ve _ kullanabilirsin.";
-  return;
- }
-
- $("authSubmit").disabled = true;
- $("authMessage").textContent = "İşlem yapılıyor...";
-
- try{
-  let result;
-  if(isRegister){
-   result = await supabase.auth.signUp({
-    email,password,
-    options:{data:{username}}
-   });
-  }else{
-   result = await supabase.auth.signInWithPassword({email,password});
-  }
-  if(result.error) throw result.error;
-
-  if(isRegister && !result.data.session){
-   $("authMessage").textContent = "Kayıt oluşturuldu! E-postana gelen doğrulama bağlantısına tıkla. Sonra giriş yap.";
-  }else{
-   currentUser = result.data.user;
-   await ensureProfile();
-   $("authMessage").textContent = "Giriş başarılı!";
-   setTimeout(() => {
-    closeModal(authModal);
-    updateNav();
-   },700);
-  }
- }catch(error){
-  $("authMessage").textContent = error.message || "Bir hata oluştu.";
- }finally{
-  $("authSubmit").disabled = false;
- }
-};
-
-async function ensureProfile(){
- if(!currentUser || !supabase) return;
- const {data,error} = await supabase
-  .from("profiles").select("*").eq("id",currentUser.id).maybeSingle();
- if(error) throw error;
-
- if(data){
-  currentProfile = data;
-  return;
- }
-
- const suggested = currentUser.user_metadata?.username ||
-  "oyuncu_" + currentUser.id.slice(0,8);
-
- const {data:newProfile,error:insertError} = await supabase
-  .from("profiles")
-  .insert({id:currentUser.id,username:suggested})
-  .select().single();
-
- if(insertError) throw insertError;
- currentProfile = newProfile;
-}
-
-function updateNav(){
- $("loginOpen").style.display = currentUser ? "none" : "inline-block";
- $("registerOpen").style.display = currentUser ? "none" : "inline-block";
- $("profileOpen").style.display = currentUser ? "inline-block" : "none";
-}
-
-async function openProfile(){
- if(!currentUser) return openAuth(false);
- try{
-  await ensureProfile();
-  $("profileName").textContent = currentProfile.username || "Oyuncu";
-  $("profileEmail").textContent = currentUser.email || "";
-  $("profileUsername").value = currentProfile.username || "";
-  $("minecraftName").value = currentProfile.minecraft_username || "";
-  $("avatarUrl").value = currentProfile.avatar_url || "";
-  $("avatarPreview").src = currentProfile.avatar_url ||
-   "https://mc-heads.net/avatar/Steve/100";
-  $("profileMessage").textContent = "";
-  profileModal.classList.add("open");
- }catch(error){
-  alert("Profil yüklenemedi: " + error.message);
- }
-}
-
-$("saveProfile").onclick = async () => {
- if(!currentUser || !supabase) return;
- const username = $("profileUsername").value.trim();
- const minecraft = $("minecraftName").value.trim();
- const avatar = $("avatarUrl").value.trim();
-
- if(!/^[a-zA-Z0-9_]{3,20}$/.test(username)){
-  $("profileMessage").textContent = "Kullanıcı adı 3-20 karakter olmalı.";
-  return;
- }
- if(avatar && !/^https:\/\/.+/i.test(avatar)){
-  $("profileMessage").textContent = "Profil fotoğrafı bağlantısı https:// ile başlamalı.";
-  return;
- }
-
- $("saveProfile").disabled = true;
- try{
-  const {data,error} = await supabase
-   .from("profiles")
-   .update({
-    username,
-    minecraft_username: minecraft || null,
-    avatar_url: avatar || null
-   })
-   .eq("id",currentUser.id)
-   .select().single();
-
-  if(error) throw error;
-  currentProfile = data;
-  $("profileName").textContent = username;
-  $("avatarPreview").src = avatar || "https://mc-heads.net/avatar/Steve/100";
-  $("profileMessage").textContent = "Profilin kaydedildi!";
- }catch(error){
-  $("profileMessage").textContent = error.message || "Profil kaydedilemedi.";
- }finally{
-  $("saveProfile").disabled = false;
- }
-};
-
-$("logoutBtn").onclick = async () => {
- if(supabase) await supabase.auth.signOut();
- currentUser = null;
- currentProfile = null;
- updateNav();
- closeModal(profileModal);
-};
-
-async function initializeAuth(){
- if(!supabase){updateNav();return;}
- const {data} = await supabase.auth.getSession();
- currentUser = data.session?.user || null;
- updateNav();
-
- if(currentUser){
-  try{await ensureProfile()}catch(error){console.error("Profil:",error.message)}
- }
-
- supabase.auth.onAuthStateChange((_event,session) => {
-  currentUser = session?.user || null;
-  updateNav();
- });
-}
-
-$("menuBtn").onclick = () => $("navLinks").classList.toggle("open");
-document.querySelectorAll(".nav-links a").forEach(link=>{
- link.addEventListener("click",()=>$("navLinks").classList.remove("open"));
-});
-
-const observer = new IntersectionObserver(entries=>{
- entries.forEach(entry=>{
-  if(entry.isIntersecting){
-   entry.target.classList.add("visible");
-   observer.unobserve(entry.target);
-  }
- });
-},{threshold:.12});
-document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
-
-initializeAuth();
-</script>
-</body>
-</html>
+.modal.show{display:flex}
+.modal-box{
+  width:100%;max-width:430px;background:#171224;border:1px
