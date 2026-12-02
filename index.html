@@ -1,1 +1,114 @@
 
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMX SMP | Minecraft Sunucusu</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0b0d12;
+  color: white;
+}
+header {
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #11151e;
+}
+.logo { font-size: 25px; font-weight: bold; color: #65e6a1; }
+nav a { color: white; text-decoration: none; margin-left: 20px; }
+.hero {
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+  background: radial-gradient(circle, #183c35, #0b0d12 70%);
+}
+.hero h1 { font-size: clamp(42px, 8vw, 76px); margin: 0; }
+.hero p { color: #b7c5c1; font-size: 18px; }
+button {
+  border: 0;
+  background: #65e6a1;
+  color: #08130e;
+  padding: 15px 25px;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+}
+section { padding: 55px 8%; text-align: center; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 18px;
+}
+.card {
+  background: #151b25;
+  padding: 25px;
+  border-radius: 14px;
+  border: 1px solid #293342;
+}
+.card h3 { color: #65e6a1; }
+footer { padding: 25px; text-align: center; color: #89949f; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">SMX SMP</div>
+  <nav>
+    <a href="#ozellikler">Özellikler</a>
+    <a href="#kurallar">Kurallar</a>
+    <a href="#discord">Discord</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>SMX SMP</h1>
+  <p>Yeni macera seni bekliyor!</p>
+  <button onclick="copyIP()">SUNUCU IP'SİNİ KOPYALA</button>
+  <p id="copyStatus"></p>
+</div>
+
+<section id="ozellikler">
+  <h2>SMX SMP Özellikleri</h2>
+  <div class="cards">
+    <div class="card"><h3>⚔️ PvP</h3><p>Oyuncularla mücadele et.</p></div>
+    <div class="card"><h3>💰 Ekonomi</h3><p>Para kazan ve ticaret yap.</p></div>
+    <div class="card"><h3>🏆 Etkinlikler</h3><p>Ödüllü etkinliklere katıl.</p></div>
+  </div>
+</section>
+
+<section id="kurallar">
+  <h2>Sunucu Kuralları</h2>
+  <p>Hile yasaktır. Saygılı ol. Oyuncuları rahatsız etme.</p>
+</section>
+
+<section id="discord">
+  <h2>Discord Topluluğumuz</h2>
+  <p>Discord davet bağlantımız yakında!</p>
+</section>
+
+<footer>© 2026 SMX SMP - Tüm hakları saklıdır.</footer>
+
+<script>
+function copyIP() {
+  const ip = "SUNUCU_IP_ADRESIN";
+  navigator.clipboard.writeText(ip).then(() => {
+    document.getElementById("copyStatus").textContent = "IP kopyalandı!";
+  }).catch(() => {
+    document.getElementById("copyStatus").textContent = "IP kopyalanamadı.";
+  });
+}
+</script>
+
+</body>
+</html>
+
